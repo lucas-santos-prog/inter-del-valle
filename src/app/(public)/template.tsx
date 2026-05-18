@@ -1,5 +1,5 @@
 import PublicFooter from "@/components/website/templates/public-template/PublicFooter";
-import PublicHeader from "@/components/website/templates/public-template/PublicHeader";
+import Header from "@/components/website/templates/public-template/Header";
 import React from "react";
 
 type Props = { children: React.ReactNode };
@@ -7,7 +7,7 @@ type Props = { children: React.ReactNode };
 export default function PublicTemplate({ children }: Props) {
   return (
     <>
-      <PublicHeader />
+      <Header />
       <main>{children}</main>
       <PublicFooter />
     </>
