@@ -16,7 +16,7 @@ export interface PlayerDetailDTO {
   name: string;
   email: string | null;
   phone: string | null;
-  photoUrl: string | null;
+  image: string | null;
   kitNumber: number | null;
   domainFoot: "DESTRO" | "CANHOTO" | null;
   position: string | null;
@@ -46,7 +46,7 @@ export async function getPlayerDetail(
       name: sql<string>`coalesce(${members.surname}, ${user.name}, 'Jogador')`,
       email: user.email,
       phone: members.phone,
-      photoUrl: members.photoUrl,
+      image: user.image,
 
       position: positions.name,
     })

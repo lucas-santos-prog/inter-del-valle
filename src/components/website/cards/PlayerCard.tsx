@@ -10,7 +10,7 @@ export interface PlayerCardData {
   position: string;
   goals: number;
   matches: number;
-  photo: string | null;
+  image: string | null;
   languages?: number;
 }
 
@@ -27,9 +27,9 @@ export default function PlayerCard({ player, index }: PlayerCardProps) {
       </div>
 
       <div className="relative h-64 overflow-hidden bg-linear-to-b from-navy-mid to-navy">
-        {player.photo ? (
+        {player.image ? (
           <img
-            src={player.photo}
+            src={player.image}
             alt={player.name}
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
           />

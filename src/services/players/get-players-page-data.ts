@@ -17,7 +17,7 @@ export interface PlayerCardDTO {
   position: string;
   goals: number;
   matches: number;
-  photo: string | null;
+  image: string | null;
 }
 export interface PlayersPageDTO {
   players: PlayerCardDTO[];
@@ -40,7 +40,7 @@ export async function getPlayersPageData() {
         coalesce(${positions.name}, '—')
       `,
 
-      photo: members.photoUrl,
+      image: user.image,
 
       goals: sql<number>`
         coalesce(sum(${scores.scoreQuantity}), 0)::int

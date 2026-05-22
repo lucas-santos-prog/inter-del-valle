@@ -23,8 +23,8 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
 
   return (
     <>
-      <section className="relative pt-32 pb-20 bg-navy overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-navy via-navy/95 to-navy" />
+      <section className="relative pt-32 pb-20 bg-secondary overflow-hidden">
+        <div className="absolute inset-0 bg-linear-to-b from-secondary via-secondary/95 to-secondary" />
 
         {player.kitNumber && (
           <span className="absolute right-8 top-16 font-heading text-[20vw] font-bold text-white/3 leading-none select-none pointer-events-none">
@@ -35,7 +35,7 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/jogadores"
-            className="inline-flex items-center gap-2 text-orange/70 hover:text-orange font-mono text-xs tracking-widest uppercase mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-primary/70 hover:text-primary font-mono text-xs tracking-widest uppercase mb-8 transition-colors"
           >
             <ChevronLeft size={14} />
             Jogadores
@@ -46,15 +46,15 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col sm:flex-row gap-8 items-start"
           >
-            <div className="w-32 h-32 sm:w-40 sm:h-40 flex-shrink-0 bg-navy-mid border border-white/10 flex items-center justify-center overflow-hidden">
-              {player.photoUrl ? (
+            <div className="w-32 h-32 sm:w-40 sm:h-40 shrink-0 bg-secondary-mid border border-white/10 flex items-center justify-center overflow-hidden">
+              {player.image ? (
                 <img
-                  src={player.photoUrl}
+                  src={player.image}
                   alt={displayName}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               ) : (
-                <span className="font-heading text-5xl font-bold text-orange/30">
+                <span className="font-heading text-5xl font-bold text-primary/30">
                   {player.kitNumber ?? "?"}
                 </span>
               )}
@@ -62,7 +62,7 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
 
             <div>
               {player.position && (
-                <span className="font-mono text-orange text-xs tracking-[0.4em] uppercase">
+                <span className="font-mono text-primary text-xs tracking-[0.4em] uppercase">
                   {player.position}
                 </span>
               )}
@@ -80,7 +80,7 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
 
                 {player.domainFoot && (
                   <span className="flex items-center gap-1 font-mono text-gray-light/40 text-sm">
-                    <Footprints size={12} className="text-orange/50" />
+                    <Footprints size={12} className="text-primary/50" />
                     {player.domainFoot === "DESTRO" ? "Destro" : "Canhoto"}
                   </span>
                 )}
@@ -89,14 +89,14 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
               <div className="flex flex-col sm:flex-row gap-3 mt-5">
                 {player.email && (
                   <span className="flex items-center gap-2 font-mono text-gray-light/40 text-xs">
-                    <Mail size={13} className="text-orange/50" />
+                    <Mail size={13} className="text-primary/50" />
                     {player.email}
                   </span>
                 )}
 
                 {player.phone && (
                   <span className="flex items-center gap-2 font-mono text-gray-light/40 text-xs">
-                    <Phone size={13} className="text-orange/50" />
+                    <Phone size={13} className="text-primary/50" />
                     {player.phone}
                   </span>
                 )}
@@ -106,7 +106,7 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
         </div>
       </section>
 
-      <section className="py-10 border-b border-white/5 bg-navy-mid/40">
+      <section className="py-10 border-b border-white/5 bg-secondary-mid/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-10 justify-center sm:justify-start">
             {[
@@ -138,8 +138,8 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
                   transition={{ delay: index * 0.1 }}
                   className="flex items-center gap-3"
                 >
-                  <div className="w-10 h-10 flex items-center justify-center bg-orange/10 border border-orange/20">
-                    <Icon size={18} className="text-orange" />
+                  <div className="w-10 h-10 flex items-center justify-center bg-primary/10 border border-primary/20">
+                    <Icon size={18} className="text-primary" />
                   </div>
 
                   <div>
@@ -159,7 +159,7 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
 
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="font-heading text-2xl font-bold text-white tracking-wider uppercase mb-8">
-          Histórico de <span className="text-orange">Partidas</span>
+          Histórico de <span className="text-primary">Partidas</span>
         </h2>
 
         {player.eventHistory.length === 0 ? (
@@ -178,16 +178,16 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
               >
                 <Link
                   href={`/evento/${event.id}`}
-                  className={`flex items-center gap-4 bg-navy border-l-4 p-4 group hover:bg-navy-mid/50 transition-all ${
+                  className={`flex items-center gap-4 bg-secondary border-l-4 p-4 group hover:bg-secondary-mid/50 transition-all ${
                     event.type === "RESENHA"
-                      ? "border-orange"
+                      ? "border-primary"
                       : "border-white/20"
                   }`}
                 >
                   <span
-                    className={`font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 flex-shrink-0 ${
+                    className={`font-mono text-[10px] tracking-wider uppercase px-2 py-0.5 shrink-0 ${
                       event.type === "RESENHA"
-                        ? "bg-orange/20 text-orange"
+                        ? "bg-primary/20 text-primary"
                         : "bg-white/10 text-white/50"
                     }`}
                   >
@@ -204,9 +204,9 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
                   </div>
 
                   {event.goalsInEvent > 0 && (
-                    <div className="flex items-center gap-1.5 flex-shrink-0">
-                      <Target size={12} className="text-orange" />
-                      <span className="font-heading text-lg font-bold text-orange">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <Target size={12} className="text-primary" />
+                      <span className="font-heading text-lg font-bold text-primary">
                         {event.goalsInEvent}
                       </span>
                       <span className="font-mono text-gray-light/30 text-xs">
@@ -216,7 +216,7 @@ export function PlayerDetailClient({ player }: PlayerDetailClientProps) {
                   )}
 
                   {event.finished && (
-                    <span className="font-mono text-[10px] text-green-400 flex-shrink-0">
+                    <span className="font-mono text-[10px] text-green-400 shrink-0">
                       Finalizado
                     </span>
                   )}
